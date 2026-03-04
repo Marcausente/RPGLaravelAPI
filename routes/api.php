@@ -5,10 +5,13 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\Api\CharacterController;
 
+use App\Http\Controllers\Api\ItemController;
+
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', function (Request $request) {
         return $request->user();
     });
 
     Route::apiResource('characters', CharacterController::class);
+    Route::apiResource('items', ItemController::class);
 });

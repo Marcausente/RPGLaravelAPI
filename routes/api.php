@@ -13,5 +13,10 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     Route::apiResource('characters', CharacterController::class);
+    Route::get('/characters/{character}/inventory', [CharacterController::class, 'inventory']);
+    Route::get('/characters/{character}/equipment', [CharacterController::class, 'equipment']);
+
     Route::apiResource('items', ItemController::class);
+
+    Route::post('/inventory-movements', [\App\Http\Controllers\Api\InventoryMovementController::class, 'store']);
 });

@@ -22,6 +22,7 @@ class StoreInventoryMovementRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'character_id' => 'required|integer|exists:characters,id',
             'item_id' => 'required|integer|exists:items,id',
             'type' => 'required|string|in:loot,equip,unequip,drop',
         ];

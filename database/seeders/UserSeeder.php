@@ -23,6 +23,13 @@ class UserSeeder extends Seeder
             ['name' => 'Player Three', 'email' => 'player3@rpg.com'],
         ];
 
-       
+        foreach ($players as $player) {
+            User::create([
+                'name'     => $player['name'],
+                'email'    => $player['email'],
+                'password' => Hash::make('password'),
+                'role'     => 'player',
+            ]);
+        }
     }
 }

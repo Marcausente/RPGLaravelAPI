@@ -4,46 +4,46 @@ namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Item>
- */
 class ItemFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
+        $type = $this->faker->randomElement(['weapon', 'armor', 'consumable']);
+
+        $slot = match ($type) {
+            'weapon'     => 'weapon',
+            'armor'      => $this->faker->randomElement(['body', 'head']),
+            'consumable' => null,
+        };
+
         return [
-            'name' => fake()->unique()->word(),
-            'type' => fake()->randomElement([\App\Models\Item::TYPE_WEAPON, \App\Models\Item::TYPE_ARMOR, \App\Models\Item::TYPE_CONSUMABLE]),
-            'slot' => fake()->randomElement(['head', 'chest', 'legs', 'hands', 'feet', 'main_hand', 'off_hand']),
-            'power' => fake()->numberBetween(1, 100),
+            'name'  => $this->faker->unique()->word() . ' ' . ucfirst($type),
+            'type'  => $type,
+            'slot'  => $slot,
+            'power' => $this->faker->numberBetween(1, 100),
         ];
     }
 
     public function weapon(): static
     {
-        return $this->state(fn (array $attributes) => [
-            'type' => \App\Models\Item::TYPE_WEAPON,
-            'slot' => fake()->randomElement(['main_hand', 'off_hand', 'two_handed']),
+        return $this->state([
+            'type' => 'weapon',
+            'slot' => 'weapon',
         ]);
     }
 
-    public function armor(): static
+    public function armor(string $slot = null): static
     {
-        return $this->state(fn (array $attributes) => [
-            'type' => \App\Models\Item::TYPE_ARMOR,
-            'slot' => fake()->randomElement(['head', 'chest', 'legs', 'hands', 'feet']),
+        return $this->state([
+            'type' => 'armor',
+            'slot' => $slot ?? $this->faker->randomElement(['body', 'head']),
         ]);
     }
 
     public function consumable(): static
     {
-        return $this->state(fn (array $attributes) => [
-            'type' => \App\Models\Item::TYPE_CONSUMABLE,
+        return $this->state([
+            'type' => 'consumable',
             'slot' => null,
         ]);
     }

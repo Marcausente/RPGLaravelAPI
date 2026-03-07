@@ -70,3 +70,28 @@ class InventoryMovementSeeder extends Seeder
                 'executed_at'  => now(),
             ]);
         }
+
+        // --- CASO 3: character con inventario vacío ---
+        // El tercer personaje no recibe ningún movimiento (queda vacío)
+
+        // --- Resto de movimientos distribuidos entre los demás personajes ---
+        $remainingChars = $characters->slice(3); // personajes 4, 5 y 6
+
+        // Acumulamos contadores para cumplir la distribución mínima
+        $lootCount    = 9;  // ya tenemos 9 LOOTs arriba (6 + 3)
+        $equipCount   = 3;  // ya tenemos 3 EQUIPs arriba
+        $unequipCount = 0;
+        $dropCount    = 0;
+
+        foreach ($remainingChars as $char) {
+            // Cada personaje restante hace loot de varios items
+            foreach ($items->random(5) as $item) {
+                InventoryMovement::create([
+                    'character_id' => $char->id,
+                    'item_id'      => $item->id,
+                    'type'         => 'LOOT',
+                    'executed_at'  => now(),
+                ]);
+                $lootCount++;
+            }
+        }

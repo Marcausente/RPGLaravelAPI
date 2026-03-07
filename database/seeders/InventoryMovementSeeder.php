@@ -114,4 +114,24 @@ class InventoryMovementSeeder extends Seeder
                 'item_id'      => $item->id,
             ]);
             $equipCount++;
-  
+        }
+
+        // Completar hasta 10 UNEQUIPs
+        while ($unequipCount < 10) {
+            InventoryMovement::factory()->unequip()->create([
+                'character_id' => $characters->random()->id,
+                'item_id'      => $items->random()->id,
+            ]);
+            $unequipCount++;
+        }
+
+        // Completar hasta 10 DROPs
+        while ($dropCount < 10) {
+            InventoryMovement::factory()->drop()->create([
+                'character_id' => $characters->random()->id,
+                'item_id'      => $items->random()->id,
+            ]);
+            $dropCount++;
+        }
+    }
+}

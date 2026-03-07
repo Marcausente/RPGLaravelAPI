@@ -59,6 +59,14 @@ class InventoryMovementSeeder extends Seeder
             'executed_at'  => now(),
         ]);
 
-       
-    }
-}
+        // --- CASO 2: character con inventario no vacío pero sin equipar ---
+        $unequippedChar = $characters->get(1);
+
+        foreach ($consumables->take(3) as $item) {
+            InventoryMovement::create([
+                'character_id' => $unequippedChar->id,
+                'item_id'      => $item->id,
+                'type'         => 'LOOT',
+                'executed_at'  => now(),
+            ]);
+        }

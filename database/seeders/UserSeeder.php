@@ -17,6 +17,12 @@ class UserSeeder extends Seeder
             'role'     => 'admin',
         ]);
 
+        $players = [
+            ['name' => 'Player One',   'email' => 'player1@rpg.com'],
+            ['name' => 'Player Two',   'email' => 'player2@rpg.com'],
+            ['name' => 'Player Three', 'email' => 'player3@rpg.com'],
+        ];
+
        
     }
 }

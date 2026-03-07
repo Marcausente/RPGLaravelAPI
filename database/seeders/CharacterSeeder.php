@@ -2,16 +2,21 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Character;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class CharacterSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        //
+        $players = User::where('role', 'player')->get();
+
+        // 2 personajes por cada player → 6 en total
+        foreach ($players as $player) {
+            Character::factory()->count(2)->create([
+                'user_id' => $player->id,
+            ]);
+        }
     }
 }

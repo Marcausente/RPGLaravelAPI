@@ -95,3 +95,23 @@ class InventoryMovementSeeder extends Seeder
                 $lootCount++;
             }
         }
+
+        // Completar hasta 30 LOOTs
+        while ($lootCount < 30) {
+            InventoryMovement::factory()->loot()->create([
+                'character_id' => $characters->random()->id,
+                'item_id'      => $items->random()->id,
+            ]);
+            $lootCount++;
+        }
+
+        // Completar hasta 10 EQUIPs
+        while ($equipCount < 10) {
+            $char = $remainingChars->random();
+            $item = $items->whereIn('slot', ['weapon', 'body', 'head'])->random();
+            InventoryMovement::factory()->equip()->create([
+                'character_id' => $char->id,
+                'item_id'      => $item->id,
+            ]);
+            $equipCount++;
+  

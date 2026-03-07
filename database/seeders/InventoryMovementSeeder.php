@@ -2,16 +2,63 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Character;
+use App\Models\InventoryMovement;
+use App\Models\Item;
 use Illuminate\Database\Seeder;
 
 class InventoryMovementSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        //
+        $characters = Character::all();
+        $items      = Item::all();
+
+        $weapons     = Item::where('type', 'weapon')->get();
+        $bodyArmors  = Item::where('slot', 'body')->get();
+        $headArmors  = Item::where('slot', 'head')->get();
+        $consumables = Item::where('type', 'consumable')->get();
+
+        // --- CASO 1: character con equipamiento completo (weapon + body + head) ---
+        $fullyEquipped = $characters->first();
+
+        InventoryMovement::create([
+            'character_id' => $fullyEquipped->id,
+            'item_id'      => $weapons->first()->id,
+            'type'         => 'LOOT',
+            'executed_at'  => now(),
+        ]);
+        InventoryMovement::create([
+            'character_id' => $fullyEquipped->id,
+            'item_id'      => $bodyArmors->first()->id,
+            'type'         => 'LOOT',
+            'executed_at'  => now(),
+        ]);
+        InventoryMovement::create([
+            'character_id' => $fullyEquipped->id,
+            'item_id'      => $headArmors->first()->id,
+            'type'         => 'LOOT',
+            'executed_at'  => now(),
+        ]);
+        InventoryMovement::create([
+            'character_id' => $fullyEquipped->id,
+            'item_id'      => $weapons->first()->id,
+            'type'         => 'EQUIP',
+            'executed_at'  => now(),
+        ]);
+        InventoryMovement::create([
+            'character_id' => $fullyEquipped->id,
+            'item_id'      => $bodyArmors->first()->id,
+            'type'         => 'EQUIP',
+            'executed_at'  => now(),
+        ]);
+        InventoryMovement::create([
+            'character_id' => $fullyEquipped->id,
+            'item_id'      => $headArmors->first()->id,
+            'type'         => 'EQUIP',
+            'executed_at'  => now(),
+        ]);
+
+       
     }
 }

@@ -18,7 +18,9 @@ class InventoryMovementController extends Controller
         
         \Illuminate\Support\Facades\Gate::authorize('update', $character);
 
-        $movement = InventoryMovement::create($validated);
+        $movement = InventoryMovement::create(array_merge($validated, [
+            'executed_at' => now(),
+        ]));
 
         ActionLog::create([
             'action' => 'inventory_movement',

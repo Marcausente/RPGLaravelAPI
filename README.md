@@ -61,7 +61,7 @@ El inventario se calcula sumando y restando movimientos por item, sin necesidad 
 
 ## Vídeo demo
 
-🎥 <!-- Enlace al vídeo aquí -->
+https://drive.google.com/file/d/1y7M4vwwuquEaONWcs3fHUTwl649_al55/view?usp=sharing
 
 ---
 

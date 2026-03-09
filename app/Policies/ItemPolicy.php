@@ -17,7 +17,7 @@ class ItemPolicy
             return true;
         }
 
-        return null; // fall through to policy methods
+        return null;
     }
     /**
      * Determine whether the user can view any models.
@@ -40,7 +40,7 @@ class ItemPolicy
      */
     public function create(User $user): bool
     {
-        return false; // Allowed for admin via before()
+        return false;
     }
 
     /**
@@ -48,7 +48,7 @@ class ItemPolicy
      */
     public function update(User $user, Item $item): bool
     {
-        return false; // Allowed for admin via before()
+        return false;
     }
 
     /**
@@ -56,7 +56,7 @@ class ItemPolicy
      */
     public function delete(User $user, Item $item): bool
     {
-        return false; // Allowed for admin via before()
+        return false;
     }
 
     /**

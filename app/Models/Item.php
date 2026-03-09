@@ -25,4 +25,9 @@ class Item extends Model
     {
         return $this->hasMany(InventoryMovement::class);
     }
+
+    public function scopeByType($query, $type)
+    {
+        return $query->where('type', $type);
+    }
 }

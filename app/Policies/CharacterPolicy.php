@@ -17,15 +17,14 @@ class CharacterPolicy
             return true;
         }
 
-        return null; // fall through to policy methods
+        return null;
     }
     /**
      * Determine whether the user can view any models.
      */
     public function viewAny(User $user): bool
     {
-        // Admin sees all (via before method), player sees their own list
-        return true; 
+        return true;
     }
 
     /**
@@ -41,7 +40,7 @@ class CharacterPolicy
      */
     public function create(User $user): bool
     {
-        return true; // Any authenticated player can create a character
+        return true;
     }
 
     /**

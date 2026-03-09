@@ -78,7 +78,6 @@ class CharacterController extends Controller
             }
         }
 
-        // Filter out items with 0 or less quantity and re-index array
         $finalInventory = array_values(array_filter($inventory, function ($entry) {
             return $entry['quantity'] > 0;
         }));
@@ -96,7 +95,6 @@ class CharacterController extends Controller
         foreach ($movements as $movement) {
             $slot = $movement->item->slot;
             
-            // Only process items that have a slot (equipment)
             if ($slot) {
                 if ($movement->type === \App\Models\InventoryMovement::TYPE_EQUIP) {
                     $equipment[$slot] = $movement->item;

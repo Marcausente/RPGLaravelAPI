@@ -11,7 +11,7 @@ class CharacterController extends Controller
 
     public function index(Request $request)
     {
-        return response()->json($request->user()->characters);
+        return response()->json(Character::mine()->get());    
     }
 
 
